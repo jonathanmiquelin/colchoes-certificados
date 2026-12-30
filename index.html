@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colchões certificados – Inmetro</title>
+<meta name="claude:search" content="Catálogo filtrável de colchões com registro no Inmetro, com modelos ativos, certificados, números de registro e registros cancelados. Dá para buscar por nome e filtrar por tipo, marca, certificado e situação. Layout em cartões para celular.">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2430;--mute:#6b7685;--line:#e3e7ec;--brand:#0b5fa5;--ok:#1b7f4b;--okbg:#e4f5ec;--bad:#b3261e;--badbg:#fce8e6;--esp:#8a5a00;--espbg:#fff1d6;--mol:#4a3aa8;--molbg:#ebe8fb}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b222b;--ink:#e8ecf1;--mute:#98a3b1;--line:#2a333f;--brand:#6db3f2;--ok:#5fd09a;--okbg:#17352a;--bad:#ff8a80;--badbg:#3a1d1b;--esp:#f2c067;--espbg:#3a2d12;--mol:#b3a8ff;--molbg:#272250}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:16px 14px 8px;max-width:900px;margin:auto}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--mute);font-size:13px}
+.kpis{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.kpi{flex:1 1 80px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:11px;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-top:8px}
+.tab{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 0;color:var(--mute);font-size:13px;max-width:900px;margin:auto}
+.meta button{background:none;border:0;color:var(--brand);font:inherit;cursor:pointer}
+main{max-width:900px;margin:auto;padding:8px 14px 40px;display:grid;gap:8px}
+@media(min-width:700px){main{grid-template-columns:1fr 1fr}.row{grid-template-columns:repeat(4,1fr)}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.c h3{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.esp{background:var(--espbg);color:var(--esp)}.chip.mol{background:var(--molbg);color:var(--mol)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}
+.kv{font-size:13px;color:var(--mute)}.kv b{color:var(--ink);font-weight:600}
+.fam{font-size:12.5px;color:var(--mute);margin-top:6px}
+.models{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.models span{font-size:11.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Colchões certificados – Inmetro</h1>
+  <div class="sub">Dados da planilha “Registros INMETRO – Átala Colchões”. Confira sempre no site do Inmetro.</div>
+  <div class="kpis" id="kpis"><div class="kpi"><b>86</b><span>modelos ativos</span></div><div class="kpi"><b>15</b><span>registros ativos</span></div><div class="kpi"><b>23</b><span>cancelados</span></div><div class="kpi"><b>24 / 62</b><span>espuma / molas</span></div></div>
+</header>
+<div class="bar"><div class="wrap">
+  <input id="q" type="search" placeholder="Buscar modelo, certificado, registro, marca…" autocomplete="off">
+  <div class="row">
+    <select id="fSit"><option value="">Situação: todas</option><option>Ativo</option><option>Cancelado</option></select>
+    <select id="fTipo"><option value="">Tipo: todos</option><option>Espuma</option><option>Molas</option></select>
+    <select id="fMarca"><option value="">Marca: todas</option><option value="ATALA">ATALA</option><option value="SOL COLCHOES E ESTOFADOS">SOL COLCHOES E ESTOFADOS</option><option value="ATALA COLCHOES E ESTOFADOS">ATALA COLCHOES E ESTOFADOS</option></select>
+    <select id="fCert"><option value="">Certificado: todos</option><option value="COL-22.666">COL-22.666 · 001455/2025</option><option value="COL-22.667">COL-22.667 · 001459/2025</option><option value="COL-22.670">COL-22.670 · 001441/2025</option><option value="COL-23.383">COL-23.383 · 001461/2025</option><option value="COL-23.384">COL-23.384 · 001454/2025</option><option value="COL-24.333">COL-24.333 · 001453/2025</option><option value="COL-24.432">COL-24.432 · 001439/2025</option><option value="COL-24.433">COL-24.433 · 001452/2025</option><option value="COL-25.359">COL-25.359 · 001494/2025</option><option value="COL-25.360">COL-25.360 · 001515/2025</option><option value="COL-25.361">COL-25.361 · 001438/2025</option><option value="COL-25.362">COL-25.362 · 001440/2025</option><option value="COL-25.363">COL-25.363 · 001429/2025</option><option value="COL-25.364">COL-25.364 · 001437/2025</option><option value="COL-25.369">COL-25.369 · 002833/2025</option></select>
+  </div>
+  <div class="tabs"><button class="tab on" data-v="mod">Modelos</button><button class="tab" data-v="reg">Registros</button></div>
+</div></div>
+<div class="meta"><span id="count">109 modelo(s)</span><button id="clr">Limpar filtros</button></div>
+<noscript><div style="max-width:900px;margin:8px auto;padding:10px 14px;background:#fff1d6;color:#8a5a00;border-radius:10px;font-size:13px">Esta visualização não permite busca e filtros. Abra o arquivo em um navegador (Safari/Chrome) para usá-los. A lista completa está abaixo.</div></noscript>
+<main id="out"><div class="c"><h3>BICAMA</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001455/2025</b><br>Certificado <b>COL-22.666</b><br>Incluído em <b>21/03/2025</b></div><div class="fam">Colchão Box Conjugado com Estrutura para Cama Auxiliar de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³. Madeira Maciça e Compensado</div></div><div class="c"><h3>FUTON</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001459/2025</b><br>Certificado <b>COL-22.667</b><br>Incluído em <b>13/03/2025</b></div><div class="fam">Colchão auxiliar de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³. Madeira e compensado.</div></div><div class="c"><h3>BIMAXIMUS</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001441/2025</b><br>Certificado <b>COL-22.670</b><br>Incluído em <b>10/03/2025</b></div><div class="fam">Colchão conjugado com estrutura para cama auxiliar com 1 molejo estrutural e molas ensacadas individualmente e base de madeira maciça e compensado.</div></div><div class="c"><h3>PRIVILEGE</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>PRIMORE</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SUBLIME</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SONNO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>MAGNO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>TRIUNFO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>PRIMAZIA</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>TADEU POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>07/11/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>ALLURE POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>DOMO POCKET PLUS</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>BLACK DIAMOND</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>CEU POCKET PREMIUM</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>CEU POCKET SKY</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>COTON POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>GREECE POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SIRIUS POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>PRINCE POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>VENEZA COTTON</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>DREAM SKY HR</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>DREAM SKY HR GEL</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>DREAM SKY VISCO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>ROMA VISCO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>FIVE STARS POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>JUPITER POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>MONACO POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>LAVIE VISCOGEL POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>MERCURIO POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SATURNO POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SPACE POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>MAX POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>CEU POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>DF POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>IMPERIAL POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SALES POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>ISTAMBUL POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>PARIS POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>NEPTUNO POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>PRESTIGE LATEX</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SOGNARE POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SOGNARE POCKET VISCO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>LILI POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>ANI POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001461/2025</b><br>Certificado <b>COL-23.383</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente</div></div><div class="c"><h3>SUPREME</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001454/2025</b><br>Certificado <b>COL-23.384</b><br>Incluído em <b>11/03/2025</b></div><div class="fam">Colchão Conjugado, 1 Molejo Estrutural E Molas Ensacadas Individualmente e Madeira Maciça e Compensado</div></div><div class="c"><h3>MAXIMUS</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001454/2025</b><br>Certificado <b>COL-23.384</b><br>Incluído em <b>11/03/2025</b></div><div class="fam">Colchão Conjugado, 1 Molejo Estrutural E Molas Ensacadas Individualmente e Madeira Maciça e Compensado</div></div><div class="c"><h3>VENEZA</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001454/2025</b><br>Certificado <b>COL-23.384</b><br>Incluído em <b>11/03/2025</b></div><div class="fam">Colchão Conjugado, 1 Molejo Estrutural E Molas Ensacadas Individualmente e Madeira Maciça e Compensado</div></div><div class="c"><h3>UNIBOX</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001453/2025</b><br>Certificado <b>COL-24.333</b><br>Incluído em <b>13/03/2025</b></div><div class="fam">Colchão do tipo box conjugado, uso geral, classificação simples com 1 lâmina de espuma convencional com densidade D28kg/m³ e madeira maciça compensado.</div></div><div class="c"><h3>PLUS</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/02/2025</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>SONNO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/02/2025</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>GOLDEN</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/02/2025</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>FIVE STARS MULTILASTIC</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>JUPITER MULTILASTIC</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>MONACO MULTILASTIC</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>MERCURIO MULTILASTIC</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>SATURNO MULTILASTIC</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>NEPTUNO MULTILASTIC</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>PARIS MULTILASTIC</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>SLEEPSKY MULTI</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>LAVIE SOFT VISCO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>SLEEPSKY MULTI VISCO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001439/2025</b><br>Certificado <b>COL-24.432</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado</div></div><div class="c"><h3>UNIMOLA</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001452/2025</b><br>Certificado <b>COL-24.433</b><br>Incluído em <b>15/02/2025</b></div><div class="fam">Colchão de mola Conjugado - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado - base de madeira Maciça e Compensado</div></div><div class="c"><h3>PRIME D18</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001494/2025</b><br>Certificado <b>COL-25.359</b><br>Incluído em <b>20/02/2025</b></div><div class="fam">Colchão Tradicional de uso infantil, classificação simples com 1 lâmina de espuma convencional de densidade 18kg/m³.</div></div><div class="c"><h3>LUNA BABY</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001494/2025</b><br>Certificado <b>COL-25.359</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso infantil, classificação simples com 1 lâmina de espuma convencional de densidade 18kg/m³.</div></div><div class="c"><h3>VIENNE BABY</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001494/2025</b><br>Certificado <b>COL-25.359</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso infantil, classificação simples com 1 lâmina de espuma convencional de densidade 18kg/m³.</div></div><div class="c"><h3>PICOLO BABY</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001494/2025</b><br>Certificado <b>COL-25.359</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso infantil, classificação simples com 1 lâmina de espuma convencional de densidade 18kg/m³.</div></div><div class="c"><h3>ELEGANCE D20</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001515/2025</b><br>Certificado <b>COL-25.360</b><br>Incluído em <b>06/03/2025</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 20kg/m³.</div></div><div class="c"><h3>LUNA D20 LISO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001515/2025</b><br>Certificado <b>COL-25.360</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 20kg/m³.</div></div><div class="c"><h3>VIENNE D20 LISO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001515/2025</b><br>Certificado <b>COL-25.360</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 20kg/m³.</div></div><div class="c"><h3>LUNA D20 BORDADO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001515/2025</b><br>Certificado <b>COL-25.360</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 20kg/m³.</div></div><div class="c"><h3>VIENNE D20 BORDADO</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001515/2025</b><br>Certificado <b>COL-25.360</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 20kg/m³.</div></div><div class="c"><h3>PLATINUM</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001438/2025</b><br>Certificado <b>COL-25.361</b><br>Incluído em <b>21/03/2025</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 33kg/m³.</div></div><div class="c"><h3>LUNA D33</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001438/2025</b><br>Certificado <b>COL-25.361</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 33kg/m³.</div></div><div class="c"><h3>VIENNE D33</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001438/2025</b><br>Certificado <b>COL-25.361</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 33kg/m³.</div></div><div class="c"><h3>MASTER D45</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001440/2025</b><br>Certificado <b>COL-25.362</b><br>Incluído em <b>27/02/2025</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 45kg/m³</div></div><div class="c"><h3>LUNA D45</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001440/2025</b><br>Certificado <b>COL-25.362</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 45kg/m³</div></div><div class="c"><h3>VIENNE D45</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001440/2025</b><br>Certificado <b>COL-25.362</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 45kg/m³</div></div><div class="c"><h3>GOLD D23</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001429/2025</b><br>Certificado <b>COL-25.363</b><br>Incluído em <b>27/03/2025</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 01 lâmina de espuma convencional de densidade 23kg/m³</div></div><div class="c"><h3>LUNA D23</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001429/2025</b><br>Certificado <b>COL-25.363</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 01 lâmina de espuma convencional de densidade 23kg/m³</div></div><div class="c"><h3>VIENNE D23</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001429/2025</b><br>Certificado <b>COL-25.363</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 01 lâmina de espuma convencional de densidade 23kg/m³</div></div><div class="c"><h3>SÊNIOR D28</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>001437/2025</b><br>Certificado <b>COL-25.364</b><br>Incluído em <b>18/03/2025</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³.</div></div><div class="c"><h3>LUNA D28</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001437/2025</b><br>Certificado <b>COL-25.364</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³.</div></div><div class="c"><h3>VIENNE D28</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip esp">Espuma</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>001437/2025</b><br>Certificado <b>COL-25.364</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³.</div></div><div class="c"><h3>EXTRA</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">ATALA</span></div>
+    <div class="kv">Registro <b>002833/2025</b><br>Certificado <b>COL-25.369</b><br>Incluído em <b>21/03/2025</b></div><div class="fam">Colchão cama auxiliar com 1 molejo estrutural e molas ensacadas individualmente e base de madeira maciça e compensado</div></div><div class="c"><h3>AUXILIAR POCKET</h3><div class="chips"><span class="chip ok">Ativo</span><span class="chip mol">Molas</span><span class="chip">SOL COLCHOES E ESTOFADOS</span></div>
+    <div class="kv">Registro <b>002833/2025</b><br>Certificado <b>COL-25.369</b><br>Incluído em <b>15/12/2026</b></div><div class="fam">Colchão cama auxiliar com 1 molejo estrutural e molas ensacadas individualmente e base de madeira maciça e compensado</div></div><div class="c"><h3>MASTER D45</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>000642/2014</b><br>Certificado <b>IP-COL-5793/2019-04</b><br>Concessão <b>24/01/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>PRIME D18</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>000644/2014</b><br>Certificado <b>IP-COL-5793/2019-01</b><br>Concessão <b>24/01/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>SÊNIOR D28</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>000784/2014</b><br>Certificado <b>IP-COL-5793/2019-06</b><br>Concessão <b>28/01/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>PLATINUM D33</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>000974/2014</b><br>Certificado <b>IP-COL-5793/2019-03</b><br>Concessão <b>31/01/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>AGGLOMERATE</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>002282/2014</b><br>Certificado <b>IP-COL-5793/2019-07</b><br>Concessão <b>01/04/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>ELEGANCE D20</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>002283/2014</b><br>Certificado <b>IP-COL-5793/2019-02</b><br>Concessão <b>01/04/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>GOLD D23</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>002284/2014</b><br>Certificado <b>IP-COL-5793/2019-05</b><br>Concessão <b>01/04/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>ORTOPÉDICO</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>002330/2014</b><br>Certificado <b>IP-COL-5793/2019-08</b><br>Concessão <b>03/04/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>FUTON</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>002331/2014</b><br>Certificado <b>IP-COL-5793/2019-10</b><br>Concessão <b>03/04/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>BICAMA</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>002332/2014</b><br>Certificado <b>IP-COL-5793/2019-09</b><br>Concessão <b>03/04/2014</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>UNIBOX</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>001203/2016</b><br>Certificado <b>IP-COL-6774/2018</b><br>Concessão <b>29/02/2016</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>FORTIZ D26</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>000516/2017</b><br>Certificado <b>IP-COL-4277/2016-01</b><br>Concessão <b>24/01/2017</b> · Validade <b>05/06/2020</b></div></div><div class="c"><h3>SPLENDORE D40</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>000517/2017</b><br>Certificado <b>IP-COL-4277/2016-02</b><br>Concessão <b>24/01/2017</b> · Validade <b>05/06/2020</b></div></div><div class="c"><h3>BIMOLA</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip mol">Molas</span></div>
+    <div class="kv">Registro <b>001253/2018</b><br>Certificado <b>IP-COLM-5208/2017-03</b><br>Concessão <b>08/03/2018</b> · Validade <b>27/05/2019</b></div></div><div class="c"><h3>UNIMOLA</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip mol">Molas</span></div>
+    <div class="kv">Registro <b>001254/2018</b><br>Certificado <b>IP-COLM-5792/2019-08</b><br>Concessão <b>08/03/2018</b> · Validade <b>30/06/2020</b></div></div><div class="c"><h3>ÓRION, PLUS</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip mol">Molas</span></div>
+    <div class="kv">Registro <b>001255/2018</b><br>Certificado <b>IP-COLM-5792/2019-07</b><br>Concessão <b>08/03/2018</b> · Validade <b>30/06/2020</b></div></div><div class="c"><h3>ESTILO, CONFORT</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip mol">Molas</span></div>
+    <div class="kv">Registro <b>001256/2018</b><br>Certificado <b>IP-COLM-5208/2017-04</b><br>Concessão <b>08/03/2018</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>MÁXIMUS</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip mol">Molas</span></div>
+    <div class="kv">Registro <b>001257/2018</b><br>Certificado <b>IP-COLM-5208/2017-05</b><br>Concessão <b>08/03/2018</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>MAGNO</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>001286/2019</b><br>Certificado <b>IP-COL-6776/2018-11</b><br>Concessão <b>21/02/2019</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>TRIUNFO</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>001287/2019</b><br>Certificado <b>IP-COL-6776/2018-12</b><br>Concessão <b>21/02/2019</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>SONHO</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>001288/2019</b><br>Certificado <b>IP-COL-6776/2018-13</b><br>Concessão <b>21/02/2019</b> · Validade <b>23/02/2024</b></div></div><div class="c"><h3>PLENO</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip esp">Espuma</span></div>
+    <div class="kv">Registro <b>001289/2019</b><br>Certificado <b>IP-COL-6776/2018-14</b><br>Concessão <b>21/02/2019</b> · Validade <b>27/02/2024</b></div></div><div class="c"><h3>PRIVILEGE</h3><div class="chips"><span class="chip bad">Cancelado</span><span class="chip mol">Molas</span></div>
+    <div class="kv">Registro <b>002345/2019</b><br>Certificado <b>IP-COLM-7851/2018-06</b><br>Concessão <b>29/03/2019</b> · Validade <b>27/02/2024</b></div></div></main>
+
+<script>
+// Certificados ativos: [certificado, registro, tipo, concessão, família]
+const CERTS=[
+["COL-22.666","001455/2025","Espuma","2025-03-21","Colchão Box Conjugado com Estrutura para Cama Auxiliar de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³. Madeira Maciça e Compensado"],
+["COL-22.667","001459/2025","Espuma","2025-03-13","Colchão auxiliar de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³. Madeira e compensado."],
+["COL-22.670","001441/2025","Molas","2025-03-10","Colchão conjugado com estrutura para cama auxiliar com 1 molejo estrutural e molas ensacadas individualmente e base de madeira maciça e compensado."],
+["COL-23.383","001461/2025","Molas","2025-03-27","Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente"],
+["COL-23.384","001454/2025","Molas","2025-03-11","Colchão Conjugado, 1 Molejo Estrutural E Molas Ensacadas Individualmente e Madeira Maciça e Compensado"],
+["COL-24.333","001453/2025","Espuma","2025-03-13","Colchão do tipo box conjugado, uso geral, classificação simples com 1 lâmina de espuma convencional com densidade D28kg/m³ e madeira maciça compensado."],
+["COL-24.432","001439/2025","Molas","2025-02-15","Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado"],
+["COL-24.433","001452/2025","Molas","2025-02-15","Colchão de mola Conjugado - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado - base de madeira Maciça e Compensado"],
+["COL-25.359","001494/2025","Espuma","2025-02-20","Colchão Tradicional de uso infantil, classificação simples com 1 lâmina de espuma convencional de densidade 18kg/m³."],
+["COL-25.360","001515/2025","Espuma","2025-03-06","Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 20kg/m³."],
+["COL-25.361","001438/2025","Espuma","2025-03-21","Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 33kg/m³."],
+["COL-25.362","001440/2025","Espuma","2025-02-27","Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 45kg/m³"],
+["COL-25.363","001429/2025","Espuma","2025-03-27","Colchão Tradicional de uso geral, classificação simples com 01 lâmina de espuma convencional de densidade 23kg/m³"],
+["COL-25.364","001437/2025","Espuma","2025-03-18","Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³."],
+["COL-25.369","002833/2025","Molas","2025-03-21","Colchão cama auxiliar com 1 molejo estrutural e molas ensacadas individualmente e base de madeira maciça e compensado"]
+];
+const A="ATALA",S="SOL COLCHOES E ESTOFADOS",AE="ATALA COLCHOES E ESTOFADOS";
+// Modelos: [certificado, marca, data de inclusão, [nomes]]
+const G=[
+["COL-22.666",A,"2025-03-21",["BICAMA"]],
+["COL-22.667",A,"2025-03-13",["FUTON"]],
+["COL-22.670",A,"2025-03-10",["BIMAXIMUS"]],
+["COL-23.383",A,"2025-03-27",["PRIVILEGE","PRIMORE","SUBLIME","SONNO","MAGNO","TRIUNFO","PRIMAZIA"]],
+["COL-23.383",A,"2026-11-07",["TADEU POCKET"]],
+["COL-23.383",S,"2026-12-15",["ALLURE POCKET","DOMO POCKET PLUS","BLACK DIAMOND","CEU POCKET PREMIUM","CEU POCKET SKY","COTON POCKET","GREECE POCKET","SIRIUS POCKET","PRINCE POCKET","VENEZA COTTON","DREAM SKY HR","DREAM SKY HR GEL","DREAM SKY VISCO","ROMA VISCO","FIVE STARS POCKET","JUPITER POCKET","MONACO POCKET","LAVIE VISCOGEL POCKET","MERCURIO POCKET","SATURNO POCKET","SPACE POCKET","MAX POCKET","CEU POCKET","DF POCKET","IMPERIAL POCKET","SALES POCKET","ISTAMBUL POCKET","PARIS POCKET","NEPTUNO POCKET","PRESTIGE LATEX","SOGNARE POCKET","SOGNARE POCKET VISCO"]],
+["COL-23.383",AE,"2026-12-15",["LILI POCKET","ANI POCKET"]],
+["COL-23.384",A,"2025-03-11",["SUPREME","MAXIMUS","VENEZA"]],
+["COL-24.333",A,"2025-03-13",["UNIBOX"]],
+["COL-24.432",A,"2025-02-15",["PLUS","SONNO","GOLDEN"]],
+["COL-24.432",S,"2026-12-15",["FIVE STARS MULTILASTIC","JUPITER MULTILASTIC","MONACO MULTILASTIC","MERCURIO MULTILASTIC","SATURNO MULTILASTIC","NEPTUNO MULTILASTIC","PARIS MULTILASTIC","SLEEPSKY MULTI","LAVIE SOFT VISCO","SLEEPSKY MULTI VISCO"]],
+["COL-24.433",A,"2025-02-15",["UNIMOLA"]],
+["COL-25.359",A,"2025-02-20",["PRIME D18"]],
+["COL-25.359",S,"2026-12-15",["LUNA BABY","VIENNE BABY","PICOLO BABY"]],
+["COL-25.360",A,"2025-03-06",["ELEGANCE D20"]],
+["COL-25.360",S,"2026-12-15",["LUNA D20 LISO","VIENNE D20 LISO","LUNA D20 BORDADO","VIENNE D20 BORDADO"]],
+["COL-25.361",A,"2025-03-21",["PLATINUM"]],
+["COL-25.361",S,"2026-12-15",["LUNA D33","VIENNE D33"]],
+["COL-25.362",A,"2025-02-27",["MASTER D45"]],
+["COL-25.362",S,"2026-12-15",["LUNA D45","VIENNE D45"]],
+["COL-25.363",A,"2025-03-27",["GOLD D23"]],
+["COL-25.363",S,"2026-12-15",["LUNA D23","VIENNE D23"]],
+["COL-25.364",A,"2025-03-18",["SÊNIOR D28"]],
+["COL-25.364",S,"2026-12-15",["LUNA D28","VIENNE D28"]],
+["COL-25.369",A,"2025-03-21",["EXTRA"]],
+["COL-25.369",S,"2026-12-15",["AUXILIAR POCKET"]]
+];
+// Cancelados: [modelo, certificado, registro, tipo, concessão, validade]
+const X=[
+["MASTER D45","IP-COL-5793/2019-04","000642/2014","Espuma","2014-01-24","2024-02-27"],
+["PRIME D18","IP-COL-5793/2019-01","000644/2014","Espuma","2014-01-24","2024-02-27"],
+["SÊNIOR D28","IP-COL-5793/2019-06","000784/2014","Espuma","2014-01-28","2024-02-27"],
+["PLATINUM D33","IP-COL-5793/2019-03","000974/2014","Espuma","2014-01-31","2024-02-27"],
+["AGGLOMERATE","IP-COL-5793/2019-07","002282/2014","Espuma","2014-04-01","2024-02-27"],
+["ELEGANCE D20","IP-COL-5793/2019-02","002283/2014","Espuma","2014-04-01","2024-02-27"],
+["GOLD D23","IP-COL-5793/2019-05","002284/2014","Espuma","2014-04-01","2024-02-27"],
+["ORTOPÉDICO","IP-COL-5793/2019-08","002330/2014","Espuma","2014-04-03","2024-02-27"],
+["FUTON","IP-COL-5793/2019-10","002331/2014","Espuma","2014-04-03","2024-02-27"],
+["BICAMA","IP-COL-5793/2019-09","002332/2014","Espuma","2014-04-03","2024-02-27"],
+["UNIBOX","IP-COL-6774/2018","001203/2016","Espuma","2016-02-29","2024-02-27"],
+["FORTIZ D26","IP-COL-4277/2016-01","000516/2017","Espuma","2017-01-24","2020-06-05"],
+["SPLENDORE D40","IP-COL-4277/2016-02","000517/2017","Espuma","2017-01-24","2020-06-05"],
+["BIMOLA","IP-COLM-5208/2017-03","001253/2018","Molas","2018-03-08","2019-05-27"],
+["UNIMOLA","IP-COLM-5792/2019-08","001254/2018","Molas","2018-03-08","2020-06-30"],
+["ÓRION, PLUS","IP-COLM-5792/2019-07","001255/2018","Molas","2018-03-08","2020-06-30"],
+["ESTILO, CONFORT","IP-COLM-5208/2017-04","001256/2018","Molas","2018-03-08","2024-02-27"],
+["MÁXIMUS","IP-COLM-5208/2017-05","001257/2018","Molas","2018-03-08","2024-02-27"],
+["MAGNO","IP-COL-6776/2018-11","001286/2019","Espuma","2019-02-21","2024-02-27"],
+["TRIUNFO","IP-COL-6776/2018-12","001287/2019","Espuma","2019-02-21","2024-02-27"],
+["SONHO","IP-COL-6776/2018-13","001288/2019","Espuma","2019-02-21","2024-02-23"],
+["PLENO","IP-COL-6776/2018-14","001289/2019","Espuma","2019-02-21","2024-02-27"],
+["PRIVILEGE","IP-COLM-7851/2018-06","002345/2019","Molas","2019-03-29","2024-02-27"]
+];
+
+const $=id=>document.getElementById(id);
+const fd=d=>d?d.split("-").reverse().join("/"):"";
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const cinfo={};CERTS.forEach(c=>cinfo[c[0]]=c);
+
+// linhas de modelos (ativos + cancelados)
+const MODS=[];
+G.forEach(([cert,marca,data,nomes])=>{const c=cinfo[cert];nomes.forEach(n=>MODS.push({sit:"Ativo",modelo:n,cert,reg:c[1],tipo:c[2],marca,data,fam:c[4]}))});
+X.forEach(x=>MODS.push({sit:"Cancelado",modelo:x[0],cert:x[1],reg:x[2],tipo:x[3],marca:"",data:x[4],val:x[5],fam:""}));
+MODS.forEach(m=>m.k=norm([m.modelo,m.cert,m.reg,m.marca,m.tipo,m.fam].join(" ")));
+
+// linhas de registros (agrupados)
+const REGS=CERTS.map(c=>({sit:"Ativo",cert:c[0],reg:c[1],tipo:c[2],data:c[3],fam:c[4],ms:MODS.filter(m=>m.sit==="Ativo"&&m.cert===c[0])}))
+ .concat(X.map(x=>({sit:"Cancelado",cert:x[1],reg:x[2],tipo:x[3],data:x[4],val:x[5],fam:"",ms:[{modelo:x[0],marca:""}]})));
+REGS.forEach(r=>{r.marcas=[...new Set(r.ms.map(m=>m.marca).filter(Boolean))];r.k=norm([r.cert,r.reg,r.tipo,r.fam,r.ms.map(m=>m.modelo).join(" "),r.marcas.join(" ")].join(" "))});
+
+// selects
+$("fMarca").length=1;$("fCert").length=1;
+[...new Set(MODS.map(m=>m.marca).filter(Boolean))].forEach(b=>$("fMarca").add(new Option(b,b)));
+CERTS.forEach(c=>$("fCert").add(new Option(c[0]+" · "+c[1],c[0])));
+
+let view="mod";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tipoCls=t=>t==="Molas"?"mol":"esp";
+const sitChip=s=>`<span class="chip ${s==="Ativo"?"ok":"bad"}">${s}</span>`;
+
+function kpis(){
+  const at=MODS.filter(m=>m.sit==="Ativo").length;
+  $("kpis").innerHTML=[[at,"modelos ativos"],[CERTS.length,"registros ativos"],[X.length,"cancelados"],[MODS.filter(m=>m.sit==="Ativo"&&m.tipo==="Espuma").length+" / "+MODS.filter(m=>m.sit==="Ativo"&&m.tipo==="Molas").length,"espuma / molas"]]
+   .map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+}
+
+function render(){
+  const q=norm($("q").value.trim()),sit=$("fSit").value,tipo=$("fTipo").value,marca=$("fMarca").value,cert=$("fCert").value;
+  let html="",n=0;
+  if(view==="mod"){
+    const L=MODS.filter(m=>(!q||q.split(/\s+/).every(w=>m.k.includes(w)))&&(!sit||m.sit===sit)&&(!tipo||m.tipo===tipo)&&(!marca||m.marca===marca)&&(!cert||m.cert===cert));
+    n=L.length;
+    html=L.map(m=>`<div class="c"><h3>${esc(m.modelo)}</h3><div class="chips">${sitChip(m.sit)}<span class="chip ${tipoCls(m.tipo)}">${m.tipo}</span>${m.marca?`<span class="chip">${esc(m.marca)}</span>`:""}</div>
+    <div class="kv">Registro <b>${m.reg}</b><br>Certificado <b>${esc(m.cert)}</b><br>${m.sit==="Ativo"?"Incluído em":"Concessão"} <b>${fd(m.data)}</b>${m.val?` · Validade <b>${fd(m.val)}</b>`:""}</div>${m.fam?`<div class="fam">${esc(m.fam)}</div>`:""}</div>`).join("");
+  }else{
+    const L=REGS.filter(r=>(!q||q.split(/\s+/).every(w=>r.k.includes(w)))&&(!sit||r.sit===sit)&&(!tipo||r.tipo===tipo)&&(!marca||r.marcas.includes(marca))&&(!cert||r.cert===cert));
+    n=L.length;
+    html=L.map(r=>`<div class="c"><h3>${r.reg}</h3><div class="chips">${sitChip(r.sit)}<span class="chip ${tipoCls(r.tipo)}">${r.tipo}</span><span class="chip">${r.ms.length} modelo${r.ms.length>1?"s":""}</span></div>
+    <div class="kv">Certificado <b>${esc(r.cert)}</b><br>Concessão <b>${fd(r.data)}</b>${r.val?` · Validade <b>${fd(r.val)}</b>`:""}</div>${r.fam?`<div class="fam">${esc(r.fam)}</div>`:""}
+    <div class="models">${r.ms.map(m=>`<span>${esc(m.modelo)}</span>`).join("")}</div></div>`).join("");
+  }
+  $("out").innerHTML=html||'<div class="empty">Nada encontrado com esses filtros.</div>';
+  $("count").textContent=n+(view==="mod"?" modelo(s)":" registro(s)");
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
+["q","fSit","fTipo","fMarca","fCert"].forEach(i=>$(i).addEventListener("input",render));
+$("clr").onclick=()=>{["q","fSit","fTipo","fMarca","fCert"].forEach(i=>$(i).value="");render()};
+kpis();render();
+</script>
+
+
+</body></html>
