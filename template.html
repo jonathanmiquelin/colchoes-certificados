@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colchões certificados – Inmetro</title>
+<meta name="claude:search" content="Catálogo filtrável de colchões com registro no Inmetro, com modelos ativos, certificados, números de registro e registros cancelados. Dá para buscar por nome e filtrar por tipo, marca, certificado e situação. Layout em cartões para celular.">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2430;--mute:#6b7685;--line:#e3e7ec;--brand:#0b5fa5;--ok:#1b7f4b;--okbg:#e4f5ec;--bad:#b3261e;--badbg:#fce8e6;--esp:#8a5a00;--espbg:#fff1d6;--mol:#4a3aa8;--molbg:#ebe8fb}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b222b;--ink:#e8ecf1;--mute:#98a3b1;--line:#2a333f;--brand:#6db3f2;--ok:#5fd09a;--okbg:#17352a;--bad:#ff8a80;--badbg:#3a1d1b;--esp:#f2c067;--espbg:#3a2d12;--mol:#b3a8ff;--molbg:#272250}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:16px 14px 8px;max-width:900px;margin:auto}
+h1{font-size:20px;margin:0 0 2px}
+.sub{color:var(--mute);font-size:13px}
+.kpis{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.kpi{flex:1 1 80px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:11px;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-top:8px}
+.tab{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 0;color:var(--mute);font-size:13px;max-width:900px;margin:auto}
+.meta button{background:none;border:0;color:var(--brand);font:inherit;cursor:pointer}
+main{max-width:900px;margin:auto;padding:8px 14px 40px;display:grid;gap:8px}
+@media(min-width:700px){main{grid-template-columns:1fr 1fr}.row{grid-template-columns:repeat(4,1fr)}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.c h3{margin:0 0 6px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.esp{background:var(--espbg);color:var(--esp)}.chip.mol{background:var(--molbg);color:var(--mol)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.bad{background:var(--badbg);color:var(--bad)}
+.kv{font-size:13px;color:var(--mute)}.kv b{color:var(--ink);font-weight:600}
+.fam{font-size:12.5px;color:var(--mute);margin-top:6px}
+.models{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.models span{font-size:11.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Colchões certificados – Inmetro</h1>
+  <div class="sub">Dados da planilha “Registros INMETRO – Átala Colchões”. Confira sempre no site do Inmetro. <span id="upd"></span></div>
+  <div class="kpis" id="kpis"></div>
+</header>
+<div class="bar"><div class="wrap">
+  <input id="q" type="search" placeholder="Buscar modelo, certificado, registro, marca…" autocomplete="off">
+  <div class="row">
+    <select id="fSit"><option value="">Situação: todas</option><option>Ativo</option><option>Cancelado</option></select>
+    <select id="fTipo"><option value="">Tipo: todos</option><option>Espuma</option><option>Molas</option></select>
+    <select id="fMarca"><option value="">Marca: todas</option></select>
+    <select id="fCert"><option value="">Certificado: todos</option></select>
+  </div>
+  <div class="tabs"><button class="tab on" data-v="mod">Modelos</button><button class="tab" data-v="reg">Registros</button></div>
+</div></div>
+<div class="meta"><span id="count"></span><button id="clr">Limpar filtros</button></div>
+<noscript><div style="max-width:900px;margin:8px auto;padding:10px 14px;background:#fff1d6;color:#8a5a00;border-radius:10px;font-size:13px">Esta visualização não permite busca e filtros. Abra o arquivo em um navegador (Safari/Chrome) para usá-los. A lista completa está abaixo.</div></noscript>
+<main id="out"></main>
+
+<script>
+// Os dados ficam em dados.json; o build.js coloca aqui.
+const D=/*DADOS*/null;
+const A="ATALA",S="SOL COLCHOES E ESTOFADOS",AE="ATALA COLCHOES E ESTOFADOS";
+const CERTS=D.certificados.map(c=>[c.certificado,c.registro,c.tipo,c.concessao,c.familia]);
+const G=D.modelos.map(g=>[g.certificado,g.marca,g.inclusao,g.nomes]);
+const X=D.cancelados.map(x=>[x.modelo,x.certificado,x.registro,x.tipo,x.concessao,x.validade]);
+const $=id=>document.getElementById(id);
+const fd=d=>d?d.split("-").reverse().join("/"):"";
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const cinfo={};CERTS.forEach(c=>cinfo[c[0]]=c);
+
+// linhas de modelos (ativos + cancelados)
+const MODS=[];
+G.forEach(([cert,marca,data,nomes])=>{const c=cinfo[cert];nomes.forEach(n=>MODS.push({sit:"Ativo",modelo:n,cert,reg:c[1],tipo:c[2],marca,data,fam:c[4]}))});
+X.forEach(x=>MODS.push({sit:"Cancelado",modelo:x[0],cert:x[1],reg:x[2],tipo:x[3],marca:"",data:x[4],val:x[5],fam:""}));
+MODS.forEach(m=>m.k=norm([m.modelo,m.cert,m.reg,m.marca,m.tipo,m.fam].join(" ")));
+
+// linhas de registros (agrupados)
+const REGS=CERTS.map(c=>({sit:"Ativo",cert:c[0],reg:c[1],tipo:c[2],data:c[3],fam:c[4],ms:MODS.filter(m=>m.sit==="Ativo"&&m.cert===c[0])}))
+ .concat(X.map(x=>({sit:"Cancelado",cert:x[1],reg:x[2],tipo:x[3],data:x[4],val:x[5],fam:"",ms:[{modelo:x[0],marca:""}]})));
+REGS.forEach(r=>{r.marcas=[...new Set(r.ms.map(m=>m.marca).filter(Boolean))];r.k=norm([r.cert,r.reg,r.tipo,r.fam,r.ms.map(m=>m.modelo).join(" "),r.marcas.join(" ")].join(" "))});
+
+// selects
+$("fMarca").length=1;$("fCert").length=1;
+[...new Set(MODS.map(m=>m.marca).filter(Boolean))].forEach(b=>$("fMarca").add(new Option(b,b)));
+CERTS.forEach(c=>$("fCert").add(new Option(c[0]+" · "+c[1],c[0])));
+
+let view="mod";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tipoCls=t=>t==="Molas"?"mol":"esp";
+const sitChip=s=>`<span class="chip ${s==="Ativo"?"ok":"bad"}">${s}</span>`;
+
+function kpis(){
+  const at=MODS.filter(m=>m.sit==="Ativo").length;
+  $("kpis").innerHTML=[[at,"modelos ativos"],[CERTS.length,"registros ativos"],[X.length,"cancelados"],[MODS.filter(m=>m.sit==="Ativo"&&m.tipo==="Espuma").length+" / "+MODS.filter(m=>m.sit==="Ativo"&&m.tipo==="Molas").length,"espuma / molas"]]
+   .map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+}
+
+function render(){
+  const q=norm($("q").value.trim()),sit=$("fSit").value,tipo=$("fTipo").value,marca=$("fMarca").value,cert=$("fCert").value;
+  let html="",n=0;
+  if(view==="mod"){
+    const L=MODS.filter(m=>(!q||q.split(/\s+/).every(w=>m.k.includes(w)))&&(!sit||m.sit===sit)&&(!tipo||m.tipo===tipo)&&(!marca||m.marca===marca)&&(!cert||m.cert===cert));
+    n=L.length;
+    html=L.map(m=>`<div class="c"><h3>${esc(m.modelo)}</h3><div class="chips">${sitChip(m.sit)}<span class="chip ${tipoCls(m.tipo)}">${m.tipo}</span>${m.marca?`<span class="chip">${esc(m.marca)}</span>`:""}</div>
+    <div class="kv">Registro <b>${m.reg}</b><br>Certificado <b>${esc(m.cert)}</b><br>${m.sit==="Ativo"?"Incluído em":"Concessão"} <b>${fd(m.data)}</b>${m.val?` · Validade <b>${fd(m.val)}</b>`:""}</div>${m.fam?`<div class="fam">${esc(m.fam)}</div>`:""}</div>`).join("");
+  }else{
+    const L=REGS.filter(r=>(!q||q.split(/\s+/).every(w=>r.k.includes(w)))&&(!sit||r.sit===sit)&&(!tipo||r.tipo===tipo)&&(!marca||r.marcas.includes(marca))&&(!cert||r.cert===cert));
+    n=L.length;
+    html=L.map(r=>`<div class="c"><h3>${r.reg}</h3><div class="chips">${sitChip(r.sit)}<span class="chip ${tipoCls(r.tipo)}">${r.tipo}</span><span class="chip">${r.ms.length} modelo${r.ms.length>1?"s":""}</span></div>
+    <div class="kv">Certificado <b>${esc(r.cert)}</b><br>Concessão <b>${fd(r.data)}</b>${r.val?` · Validade <b>${fd(r.val)}</b>`:""}</div>${r.fam?`<div class="fam">${esc(r.fam)}</div>`:""}
+    <div class="models">${r.ms.map(m=>`<span>${esc(m.modelo)}</span>`).join("")}</div></div>`).join("");
+  }
+  $("out").innerHTML=html||'<div class="empty">Nada encontrado com esses filtros.</div>';
+  $("count").textContent=n+(view==="mod"?" modelo(s)":" registro(s)");
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));render()});
+["q","fSit","fTipo","fMarca","fCert"].forEach(i=>$(i).addEventListener("input",render));
+$("clr").onclick=()=>{["q","fSit","fTipo","fMarca","fCert"].forEach(i=>$(i).value="");render()};
+$("upd").textContent="Atualizado em "+fd(D.atualizado)+".";
+kpis();render();
+</script>
+</body>
+</html>

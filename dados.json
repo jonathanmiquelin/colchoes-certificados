@@ -1,0 +1,566 @@
+{
+ "atualizado": "2026-12-30",
+ "certificados": [
+  {
+   "certificado": "COL-22.666",
+   "registro": "001455/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-03-21",
+   "familia": "Colchão Box Conjugado com Estrutura para Cama Auxiliar de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³. Madeira Maciça e Compensado"
+  },
+  {
+   "certificado": "COL-22.667",
+   "registro": "001459/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-03-13",
+   "familia": "Colchão auxiliar de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³. Madeira e compensado."
+  },
+  {
+   "certificado": "COL-22.670",
+   "registro": "001441/2025",
+   "tipo": "Molas",
+   "concessao": "2025-03-10",
+   "familia": "Colchão conjugado com estrutura para cama auxiliar com 1 molejo estrutural e molas ensacadas individualmente e base de madeira maciça e compensado."
+  },
+  {
+   "certificado": "COL-23.383",
+   "registro": "001461/2025",
+   "tipo": "Molas",
+   "concessao": "2025-03-27",
+   "familia": "Colchão de mola simples, 01 Molejo Estrutural e Molas Ensacadas Individualmente"
+  },
+  {
+   "certificado": "COL-23.384",
+   "registro": "001454/2025",
+   "tipo": "Molas",
+   "concessao": "2025-03-11",
+   "familia": "Colchão Conjugado, 1 Molejo Estrutural E Molas Ensacadas Individualmente e Madeira Maciça e Compensado"
+  },
+  {
+   "certificado": "COL-24.333",
+   "registro": "001453/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-03-13",
+   "familia": "Colchão do tipo box conjugado, uso geral, classificação simples com 1 lâmina de espuma convencional com densidade D28kg/m³ e madeira maciça compensado."
+  },
+  {
+   "certificado": "COL-24.432",
+   "registro": "001439/2025",
+   "tipo": "Molas",
+   "concessao": "2025-02-15",
+   "familia": "Colchão de mola Simples - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado"
+  },
+  {
+   "certificado": "COL-24.433",
+   "registro": "001452/2025",
+   "tipo": "Molas",
+   "concessao": "2025-02-15",
+   "familia": "Colchão de mola Conjugado - 1 Molejo Estrutural - molejo estrutural, fio contínuo entrelaçado - base de madeira Maciça e Compensado"
+  },
+  {
+   "certificado": "COL-25.359",
+   "registro": "001494/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-02-20",
+   "familia": "Colchão Tradicional de uso infantil, classificação simples com 1 lâmina de espuma convencional de densidade 18kg/m³."
+  },
+  {
+   "certificado": "COL-25.360",
+   "registro": "001515/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-03-06",
+   "familia": "Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 20kg/m³."
+  },
+  {
+   "certificado": "COL-25.361",
+   "registro": "001438/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-03-21",
+   "familia": "Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 33kg/m³."
+  },
+  {
+   "certificado": "COL-25.362",
+   "registro": "001440/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-02-27",
+   "familia": "Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 45kg/m³"
+  },
+  {
+   "certificado": "COL-25.363",
+   "registro": "001429/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-03-27",
+   "familia": "Colchão Tradicional de uso geral, classificação simples com 01 lâmina de espuma convencional de densidade 23kg/m³"
+  },
+  {
+   "certificado": "COL-25.364",
+   "registro": "001437/2025",
+   "tipo": "Espuma",
+   "concessao": "2025-03-18",
+   "familia": "Colchão Tradicional de uso geral, classificação simples com 1 lâmina de espuma convencional de densidade 28kg/m³."
+  },
+  {
+   "certificado": "COL-25.369",
+   "registro": "002833/2025",
+   "tipo": "Molas",
+   "concessao": "2025-03-21",
+   "familia": "Colchão cama auxiliar com 1 molejo estrutural e molas ensacadas individualmente e base de madeira maciça e compensado"
+  }
+ ],
+ "modelos": [
+  {
+   "certificado": "COL-22.666",
+   "marca": "ATALA",
+   "inclusao": "2025-03-21",
+   "nomes": [
+    "BICAMA"
+   ]
+  },
+  {
+   "certificado": "COL-22.667",
+   "marca": "ATALA",
+   "inclusao": "2025-03-13",
+   "nomes": [
+    "FUTON"
+   ]
+  },
+  {
+   "certificado": "COL-22.670",
+   "marca": "ATALA",
+   "inclusao": "2025-03-10",
+   "nomes": [
+    "BIMAXIMUS"
+   ]
+  },
+  {
+   "certificado": "COL-23.383",
+   "marca": "ATALA",
+   "inclusao": "2025-03-27",
+   "nomes": [
+    "PRIVILEGE",
+    "PRIMORE",
+    "SUBLIME",
+    "SONNO",
+    "MAGNO",
+    "TRIUNFO",
+    "PRIMAZIA"
+   ]
+  },
+  {
+   "certificado": "COL-23.383",
+   "marca": "ATALA",
+   "inclusao": "2026-11-07",
+   "nomes": [
+    "TADEU POCKET"
+   ]
+  },
+  {
+   "certificado": "COL-23.383",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "ALLURE POCKET",
+    "DOMO POCKET PLUS",
+    "BLACK DIAMOND",
+    "CEU POCKET PREMIUM",
+    "CEU POCKET SKY",
+    "COTON POCKET",
+    "GREECE POCKET",
+    "SIRIUS POCKET",
+    "PRINCE POCKET",
+    "VENEZA COTTON",
+    "DREAM SKY HR",
+    "DREAM SKY HR GEL",
+    "DREAM SKY VISCO",
+    "ROMA VISCO",
+    "FIVE STARS POCKET",
+    "JUPITER POCKET",
+    "MONACO POCKET",
+    "LAVIE VISCOGEL POCKET",
+    "MERCURIO POCKET",
+    "SATURNO POCKET",
+    "SPACE POCKET",
+    "MAX POCKET",
+    "CEU POCKET",
+    "DF POCKET",
+    "IMPERIAL POCKET",
+    "SALES POCKET",
+    "ISTAMBUL POCKET",
+    "PARIS POCKET",
+    "NEPTUNO POCKET",
+    "PRESTIGE LATEX",
+    "SOGNARE POCKET",
+    "SOGNARE POCKET VISCO"
+   ]
+  },
+  {
+   "certificado": "COL-23.383",
+   "marca": "ATALA COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "LILI POCKET",
+    "ANI POCKET"
+   ]
+  },
+  {
+   "certificado": "COL-23.384",
+   "marca": "ATALA",
+   "inclusao": "2025-03-11",
+   "nomes": [
+    "SUPREME",
+    "MAXIMUS",
+    "VENEZA"
+   ]
+  },
+  {
+   "certificado": "COL-24.333",
+   "marca": "ATALA",
+   "inclusao": "2025-03-13",
+   "nomes": [
+    "UNIBOX"
+   ]
+  },
+  {
+   "certificado": "COL-24.432",
+   "marca": "ATALA",
+   "inclusao": "2025-02-15",
+   "nomes": [
+    "PLUS",
+    "SONNO",
+    "GOLDEN"
+   ]
+  },
+  {
+   "certificado": "COL-24.432",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "FIVE STARS MULTILASTIC",
+    "JUPITER MULTILASTIC",
+    "MONACO MULTILASTIC",
+    "MERCURIO MULTILASTIC",
+    "SATURNO MULTILASTIC",
+    "NEPTUNO MULTILASTIC",
+    "PARIS MULTILASTIC",
+    "SLEEPSKY MULTI",
+    "LAVIE SOFT VISCO",
+    "SLEEPSKY MULTI VISCO"
+   ]
+  },
+  {
+   "certificado": "COL-24.433",
+   "marca": "ATALA",
+   "inclusao": "2025-02-15",
+   "nomes": [
+    "UNIMOLA"
+   ]
+  },
+  {
+   "certificado": "COL-25.359",
+   "marca": "ATALA",
+   "inclusao": "2025-02-20",
+   "nomes": [
+    "PRIME D18"
+   ]
+  },
+  {
+   "certificado": "COL-25.359",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "LUNA BABY",
+    "VIENNE BABY",
+    "PICOLO BABY"
+   ]
+  },
+  {
+   "certificado": "COL-25.360",
+   "marca": "ATALA",
+   "inclusao": "2025-03-06",
+   "nomes": [
+    "ELEGANCE D20"
+   ]
+  },
+  {
+   "certificado": "COL-25.360",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "LUNA D20 LISO",
+    "VIENNE D20 LISO",
+    "LUNA D20 BORDADO",
+    "VIENNE D20 BORDADO"
+   ]
+  },
+  {
+   "certificado": "COL-25.361",
+   "marca": "ATALA",
+   "inclusao": "2025-03-21",
+   "nomes": [
+    "PLATINUM"
+   ]
+  },
+  {
+   "certificado": "COL-25.361",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "LUNA D33",
+    "VIENNE D33"
+   ]
+  },
+  {
+   "certificado": "COL-25.362",
+   "marca": "ATALA",
+   "inclusao": "2025-02-27",
+   "nomes": [
+    "MASTER D45"
+   ]
+  },
+  {
+   "certificado": "COL-25.362",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "LUNA D45",
+    "VIENNE D45"
+   ]
+  },
+  {
+   "certificado": "COL-25.363",
+   "marca": "ATALA",
+   "inclusao": "2025-03-27",
+   "nomes": [
+    "GOLD D23"
+   ]
+  },
+  {
+   "certificado": "COL-25.363",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "LUNA D23",
+    "VIENNE D23"
+   ]
+  },
+  {
+   "certificado": "COL-25.364",
+   "marca": "ATALA",
+   "inclusao": "2025-03-18",
+   "nomes": [
+    "SÊNIOR D28"
+   ]
+  },
+  {
+   "certificado": "COL-25.364",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "LUNA D28",
+    "VIENNE D28"
+   ]
+  },
+  {
+   "certificado": "COL-25.369",
+   "marca": "ATALA",
+   "inclusao": "2025-03-21",
+   "nomes": [
+    "EXTRA"
+   ]
+  },
+  {
+   "certificado": "COL-25.369",
+   "marca": "SOL COLCHOES E ESTOFADOS",
+   "inclusao": "2026-12-15",
+   "nomes": [
+    "AUXILIAR POCKET"
+   ]
+  }
+ ],
+ "cancelados": [
+  {
+   "modelo": "MASTER D45",
+   "certificado": "IP-COL-5793/2019-04",
+   "registro": "000642/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-01-24",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "PRIME D18",
+   "certificado": "IP-COL-5793/2019-01",
+   "registro": "000644/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-01-24",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "SÊNIOR D28",
+   "certificado": "IP-COL-5793/2019-06",
+   "registro": "000784/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-01-28",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "PLATINUM D33",
+   "certificado": "IP-COL-5793/2019-03",
+   "registro": "000974/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-01-31",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "AGGLOMERATE",
+   "certificado": "IP-COL-5793/2019-07",
+   "registro": "002282/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-04-01",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "ELEGANCE D20",
+   "certificado": "IP-COL-5793/2019-02",
+   "registro": "002283/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-04-01",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "GOLD D23",
+   "certificado": "IP-COL-5793/2019-05",
+   "registro": "002284/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-04-01",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "ORTOPÉDICO",
+   "certificado": "IP-COL-5793/2019-08",
+   "registro": "002330/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-04-03",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "FUTON",
+   "certificado": "IP-COL-5793/2019-10",
+   "registro": "002331/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-04-03",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "BICAMA",
+   "certificado": "IP-COL-5793/2019-09",
+   "registro": "002332/2014",
+   "tipo": "Espuma",
+   "concessao": "2014-04-03",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "UNIBOX",
+   "certificado": "IP-COL-6774/2018",
+   "registro": "001203/2016",
+   "tipo": "Espuma",
+   "concessao": "2016-02-29",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "FORTIZ D26",
+   "certificado": "IP-COL-4277/2016-01",
+   "registro": "000516/2017",
+   "tipo": "Espuma",
+   "concessao": "2017-01-24",
+   "validade": "2020-06-05"
+  },
+  {
+   "modelo": "SPLENDORE D40",
+   "certificado": "IP-COL-4277/2016-02",
+   "registro": "000517/2017",
+   "tipo": "Espuma",
+   "concessao": "2017-01-24",
+   "validade": "2020-06-05"
+  },
+  {
+   "modelo": "BIMOLA",
+   "certificado": "IP-COLM-5208/2017-03",
+   "registro": "001253/2018",
+   "tipo": "Molas",
+   "concessao": "2018-03-08",
+   "validade": "2019-05-27"
+  },
+  {
+   "modelo": "UNIMOLA",
+   "certificado": "IP-COLM-5792/2019-08",
+   "registro": "001254/2018",
+   "tipo": "Molas",
+   "concessao": "2018-03-08",
+   "validade": "2020-06-30"
+  },
+  {
+   "modelo": "ÓRION, PLUS",
+   "certificado": "IP-COLM-5792/2019-07",
+   "registro": "001255/2018",
+   "tipo": "Molas",
+   "concessao": "2018-03-08",
+   "validade": "2020-06-30"
+  },
+  {
+   "modelo": "ESTILO, CONFORT",
+   "certificado": "IP-COLM-5208/2017-04",
+   "registro": "001256/2018",
+   "tipo": "Molas",
+   "concessao": "2018-03-08",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "MÁXIMUS",
+   "certificado": "IP-COLM-5208/2017-05",
+   "registro": "001257/2018",
+   "tipo": "Molas",
+   "concessao": "2018-03-08",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "MAGNO",
+   "certificado": "IP-COL-6776/2018-11",
+   "registro": "001286/2019",
+   "tipo": "Espuma",
+   "concessao": "2019-02-21",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "TRIUNFO",
+   "certificado": "IP-COL-6776/2018-12",
+   "registro": "001287/2019",
+   "tipo": "Espuma",
+   "concessao": "2019-02-21",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "SONHO",
+   "certificado": "IP-COL-6776/2018-13",
+   "registro": "001288/2019",
+   "tipo": "Espuma",
+   "concessao": "2019-02-21",
+   "validade": "2024-02-23"
+  },
+  {
+   "modelo": "PLENO",
+   "certificado": "IP-COL-6776/2018-14",
+   "registro": "001289/2019",
+   "tipo": "Espuma",
+   "concessao": "2019-02-21",
+   "validade": "2024-02-27"
+  },
+  {
+   "modelo": "PRIVILEGE",
+   "certificado": "IP-COLM-7851/2018-06",
+   "registro": "002345/2019",
+   "tipo": "Molas",
+   "concessao": "2019-03-29",
+   "validade": "2024-02-27"
+  }
+ ]
+}
